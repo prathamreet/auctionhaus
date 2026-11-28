@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import api, { parseApiError } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
+import { useSocketListener } from "@/lib/useSocketListener";
 import {
   Alert,
   Badge,
@@ -42,6 +43,15 @@ export default function WalletPage() {
     if (!token) router.push("/login");
   }, [token, router]);
 
+  useSocketListener(
+    "notification:new",
+    () => {
+      qc.invalidateQueries({ queryKey: ["wallet"] });
+      qc.invalidateQueries({ queryKey: ["transactions"] });
+    },
+    !!user
+  );
+
   const { data, isLoading } = useQuery({
     queryKey: ["wallet"],
     queryFn: () => api.get("/wallet").then((r) => r.data),
@@ -55,7 +65,7 @@ export default function WalletPage() {
     enabled: !!user,
   });
 
-  const wallet = data?.wallet;
+  const wallet = data?.wallet ?? data;
   const txs: Transaction[] = txData ?? [];
   const available = wallet ? wallet.balance - wallet.heldAmount : 0;
   const isEmpty = wallet && wallet.balance === 0 && wallet.heldAmount === 0;
