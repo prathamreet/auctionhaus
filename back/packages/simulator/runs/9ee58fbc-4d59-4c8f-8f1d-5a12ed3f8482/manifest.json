@@ -1,0 +1,84 @@
+{
+  "runId": "9ee58fbc-4d59-4c8f-8f1d-5a12ed3f8482",
+  "startedAt": "2026-11-14T04:47:23.905Z",
+  "endedAt": "2026-11-14T04:48:26.435Z",
+  "config": {
+    "auctionCount": 4,
+    "agents": [
+      {
+        "type": "shill",
+        "email": "",
+        "password": ""
+      },
+      {
+        "type": "collusion",
+        "email": "",
+        "password": ""
+      },
+      {
+        "type": "collusion",
+        "email": "",
+        "password": ""
+      },
+      {
+        "type": "truthful",
+        "email": "",
+        "password": ""
+      },
+      {
+        "type": "truthful",
+        "email": "",
+        "password": ""
+      },
+      {
+        "type": "sniper",
+        "email": "",
+        "password": ""
+      }
+    ],
+    "auctionDurationSec": 60,
+    "startingPrice": 1000,
+    "minIncrement": 100,
+    "backendUrl": "http://localhost:5000/api"
+  },
+  "auctionIds": [
+    "bbce63bd-c8d4-47ac-b7f2-b1b1e4ddfa9a",
+    "773283d5-473d-4135-acd2-0a9821a62d83",
+    "d8cf282a-f909-45fe-ae36-5b2779815d84",
+    "51bb686d-e950-480b-9cb2-0ed45cef16a2"
+  ],
+  "agentMap": {
+    "1ad189bd-dbf2-4ec0-9f9d-6d0e27317040": {
+      "userId": "1ad189bd-dbf2-4ec0-9f9d-6d0e27317040",
+      "agentType": "shill"
+    },
+    "4b5cd47b-6b42-4b83-9406-d1506ab24bf5": {
+      "userId": "4b5cd47b-6b42-4b83-9406-d1506ab24bf5",
+      "agentType": "collusion"
+    },
+    "6a7be612-8ad2-4fce-a3ab-bd13155f7914": {
+      "userId": "6a7be612-8ad2-4fce-a3ab-bd13155f7914",
+      "agentType": "collusion"
+    },
+    "972a4cfd-c6cd-4dc5-9992-c447e60751ac": {
+      "userId": "972a4cfd-c6cd-4dc5-9992-c447e60751ac",
+      "agentType": "truthful"
+    },
+    "89a92312-a4b6-45f8-a233-eb8ff9f58a37": {
+      "userId": "89a92312-a4b6-45f8-a233-eb8ff9f58a37",
+      "agentType": "truthful"
+    },
+    "1e5570eb-2f6c-401b-a5ba-01da62b421b9": {
+      "userId": "1e5570eb-2f6c-401b-a5ba-01da62b421b9",
+      "agentType": "sniper"
+    }
+  },
+  "auctionOwners": {
+    "bbce63bd-c8d4-47ac-b7f2-b1b1e4ddfa9a": "d6f32478-a3a2-4ba0-9184-7117ab2e5a82",
+    "773283d5-473d-4135-acd2-0a9821a62d83": "d6f32478-a3a2-4ba0-9184-7117ab2e5a82",
+    "d8cf282a-f909-45fe-ae36-5b2779815d84": "d6f32478-a3a2-4ba0-9184-7117ab2e5a82",
+    "51bb686d-e950-480b-9cb2-0ed45cef16a2": "104b0656-4c36-4d15-8ed9-f65bc3d56760"
+  },
+  "totalBids": 71,
+  "shillBids": 65
+}

@@ -1,17 +1,16 @@
-version: "3.9"
 services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_USER: ah
-      POSTGRES_PASSWORD: ah
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
       POSTGRES_DB: auctionhaus
     ports:
       - "5432:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ah -d auctionhaus"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d auctionhaus"]
       interval: 5s
       timeout: 3s
       retries: 10
