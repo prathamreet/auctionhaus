@@ -12,6 +12,7 @@
 import bcrypt from 'bcryptjs';
 import { Role, AuctionType, AuctionStatus } from '@prisma/client';
 import { prisma } from '../lib/prisma';
+import { bullMQConnection } from '../lib/redis';
 import { createAuction } from '../modules/auctions/auction.service';
 
 const PASSWORD = '123123';
@@ -121,10 +122,14 @@ async function main(): Promise<void> {
 }
 
 main()
-  .catch((e) => {
-    console.error('[fail] Demo seed failed:', e);
-    process.exit(1);
-  })
-  .finally(async () => {
+  .then(async () => {
     await prisma.$disconnect();
+    bullMQConnection.disconnect();
+    process.exit(0);
+  })
+  .catch(async (e) => {
+    console.error('[fail] Demo seed failed:', e);
+    await prisma.$disconnect();
+    bullMQConnection.disconnect();
+    process.exit(1);
   });
