@@ -1,11 +1,30 @@
 # AuctionHaus Commands
 
-## 1. Demo Setup & Run
+## 0. Full Docker Stack (Run Everything Anywhere)
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
-Starts PostgreSQL 16 (port 5432) and Redis 7 (port 6379).
+Builds and starts PostgreSQL, Redis, backend (runs migrations + seeds demo data), and frontend (http://localhost:3000).
+
+```bash
+docker compose down
+```
+Stops all containers (keeps database data). Add `-v` to wipe the database volume.
+
+```bash
+docker compose --profile sim run --rm simulator
+```
+Runs the shill/collusion fraud simulator inside a separate Docker container against the running stack (view live flags at http://localhost:3000/admin/fraud).
+
+---
+
+## 1. Local Dev Setup & Run
+
+```bash
+docker compose up -d postgres redis
+```
+Starts PostgreSQL 15 (port 5432) and Redis 7 (port 6379) only for local dev.
 
 ```bash
 npm run prisma:migrate

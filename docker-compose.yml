@@ -25,5 +25,64 @@ services:
       timeout: 3s
       retries: 10
 
+  back:
+    build:
+      context: .
+      dockerfile: back/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/auctionhaus?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-auctionhaus_docker_dev_jwt_secret_change_in_prod}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      BID_SEQUENCER: ${BID_SEQUENCER:-false}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-10000}
+      RATE_LIMIT_STRICT_MAX: ${RATE_LIMIT_STRICT_MAX:-500}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:5000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  front:
+    build:
+      context: .
+      dockerfile: front/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+        NEXT_PUBLIC_WS_URL: ${NEXT_PUBLIC_WS_URL:-http://localhost:5000}
+        NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME:-}
+        NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: ${NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET:-}
+    ports:
+      - "3000:3000"
+    depends_on:
+      back:
+        condition: service_healthy
+
+  simulator:
+    build:
+      context: .
+      dockerfile: packages/simulator/Dockerfile
+    profiles:
+      - sim
+    environment:
+      SIM_BACKEND_URL: http://back:5000/api
+      SIM_DURATION: ${SIM_DURATION:-60}
+      SIM_PRIMARY_AUCTIONS: ${SIM_PRIMARY_AUCTIONS:-3}
+    depends_on:
+      back:
+        condition: service_healthy
+
 volumes:
   pg_data:
