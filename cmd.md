@@ -18,6 +18,14 @@ docker compose --profile sim run --rm simulator
 Runs the shill/collusion fraud simulator inside a separate Docker container against the running stack (view live flags at http://localhost:3000/admin/fraud).
 
 ---
+tunnel
+
+```
+cloudflared tunnel --url http://localhost:5000
+```
+```
+cloudflared tunnel --url http://localhost:3000
+```
 
 ## 1. Local Dev Setup & Run
 
@@ -45,6 +53,10 @@ Starts backend API, Socket.io, and BullMQ workers on port 5000.
 npm run dev:front
 ```
 Starts Next.js frontend on port 3000 (http://localhost:3000).
+
+```bash
+cd back; npx prisma migrate reset --force; npm run db:seed-demo
+```
 
 ---
 
